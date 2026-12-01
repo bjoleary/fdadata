@@ -30,7 +30,7 @@ rep…}
 }
 \source{
 \url{FDA Product Code Database}
-accessed 2026-11-24.
+accessed 2026-12-01.
 }
 \usage{
 product_codes
