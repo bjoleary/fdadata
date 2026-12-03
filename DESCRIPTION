@@ -1,6 +1,6 @@
 Package: fdadata
 Title: Access US FDA Data
-Version: 0.0.0.9079
+Version: 0.0.0.9080
 Authors@R: 
     person(given = "Brendan",
            family = "O'Leary",
@@ -26,10 +26,6 @@ Imports:
     tibble,
     snakecase,
     forcats,
-    httr,
-    pdftools,
-    purrr,
-    tidytext,
     stringi,
     clipr
 Roxygen: list(markdown = TRUE)
