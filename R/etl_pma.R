@@ -63,7 +63,7 @@ etl_pma <- function(refresh_data = FALSE,
         ),
       delim = "|",
       col_types = col_types,
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     # Rename the fields
     dplyr::mutate(Submission_Number = dplyr::case_when(

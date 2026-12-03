@@ -69,7 +69,7 @@ etl_rl <- function(refresh_data = FALSE,
     # Contact addresses
     readr::read_lines(
       file = path_clean("contact_addresses", download_directory),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
       # Line 36617 has the same problematic Obour City address as registration
       # below
@@ -101,7 +101,7 @@ etl_rl <- function(refresh_data = FALSE,
     # Line 4477 has extra pipe characters as of 2020-12-19
     readr::read_lines(
       file = path_clean("Registration", download_directory),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
       stringr::str_replace(
         string = .,
@@ -153,7 +153,7 @@ etl_rl <- function(refresh_data = FALSE,
     # us_agent
     readr::read_lines(
       file = path_clean("us_agent", download_directory),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
       # Line 4374 has an extra pipe
       stringr::str_replace(
@@ -196,7 +196,7 @@ etl_rl <- function(refresh_data = FALSE,
           establishment_activity = readr::col_character(),
           establishment_type = readr::col_character()
         ),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     rl_cleanup()
 
@@ -216,7 +216,7 @@ etl_rl <- function(refresh_data = FALSE,
           ISO_COUNTRY_CODE = readr::col_character(),
           POSTAL_CODE = readr::col_character()
         ),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     rl_cleanup()
 
@@ -230,7 +230,7 @@ etl_rl <- function(refresh_data = FALSE,
           REGISTRATION_LISTING_ID = readr::col_character(),
           ESTABLISHMENT_TYPE_ID  = readr::col_character()
         ),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     rl_cleanup() %>%
     dplyr::left_join(
@@ -252,7 +252,7 @@ etl_rl <- function(refresh_data = FALSE,
           OWNER_OPERATOR_NUMBER = readr::col_character(),
           EXEMPT = readr::col_character()
         ),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     rl_cleanup() %>%
     dplyr::rename(
@@ -273,7 +273,7 @@ etl_rl <- function(refresh_data = FALSE,
           key_val = readr::col_character(),
           PROPRIETARY_NAME = readr::col_character()
         ),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     rl_cleanup() %>%
     # Why on earth is there a trailing .0 on every key val?
@@ -299,7 +299,7 @@ etl_rl <- function(refresh_data = FALSE,
           SUBACCOUNT_COMPANY_NAME = readr::col_character(),
           PHONE_NUMBER = readr::col_character()
         ),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     rl_cleanup()
 
@@ -314,7 +314,7 @@ etl_rl <- function(refresh_data = FALSE,
           FIRM_NAME = readr::col_character(),
           OWNER_OPERATOR_NUMBER = readr::col_character()
         ),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     rl_cleanup()
 
@@ -340,7 +340,7 @@ etl_rl <- function(refresh_data = FALSE,
           ZIP_CODE = readr::col_character(),
           POSTAL_CODE = readr::col_character()
         ),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     rl_cleanup() %>%
     dplyr::mutate(
@@ -379,7 +379,7 @@ etl_rl <- function(refresh_data = FALSE,
           KEY_VAL = readr::col_character(),
           PREMARKET_SUBMISSION_NUMBER = readr::col_character()
         ),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     rl_cleanup()
 
@@ -399,7 +399,7 @@ etl_rl <- function(refresh_data = FALSE,
           FAX_NUM = readr::col_character(),
           EMAIL_ADDRESS = readr::col_character()
         ),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     rl_cleanup()
 
@@ -414,7 +414,7 @@ etl_rl <- function(refresh_data = FALSE,
           MANUFACTURER_REG_KEY = readr::col_character(),
           KEY_VAL = readr::col_character()
         ),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     rl_cleanup()
 
@@ -428,7 +428,7 @@ etl_rl <- function(refresh_data = FALSE,
           IMPORTER_REG_KEY = readr::col_character(),
           ESTABLISHMENT_REG_KEY = readr::col_character()
         ),
-      locale = readr::locale(encoding = "Latin1")
+      locale = readr::locale(encoding = "UTF-8")
     ) %>%
     rl_cleanup()
 

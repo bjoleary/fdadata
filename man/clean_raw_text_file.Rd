@@ -10,8 +10,13 @@ clean_raw_text_file(filepath)
 \item{filepath}{The path of the file to clean}
 }
 \value{
-A clean string with no headers, quotes, or null characters
+A clean UTF-8 string with no headers, quotes, or null characters
 }
 \description{
-Reads in a file and remove headers, quotes, and null characters
+FDA's bulk text files carry no encoding label. They are Windows-1252, not
+Latin-1: the two agree on letters such as "é" (byte E9), but "™" is byte 99,
+which exists only in Windows-1252 (1,482 times in pmn96cur.txt, 2026-12).
+Decode them as Windows-1252 and keep the result in UTF-8. Converting to
+ASCII instead turned every non-ASCII byte into a SUB control character
+(0x1A), so "bioMérieux" became "bioM\\032rieux".
 }

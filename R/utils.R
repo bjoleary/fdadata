@@ -253,9 +253,11 @@ refresh_files <- function(filenames_root, download_directory = "data/") {
           download_directory = download_directory
         )
         header_string <- readr::read_lines(filepaths_txt[i], n_max = 1)
-        write(header_string, file = filepaths_clean[i], append = FALSE)
+        # readr writes UTF-8 whatever the locale; base write() would turn
+        # non-ASCII into <U+00E9> escapes under a C locale (launchd jobs).
+        readr::write_lines(header_string, filepaths_clean[i], append = FALSE)
         clean_string <- clean_raw_text_file(filepaths_txt[i])
-        write(clean_string, file = filepaths_clean[i], append = TRUE)
+        readr::write_lines(clean_string, filepaths_clean[i], append = TRUE)
       })
   }
   errors <- lapply(files, function(x) {
