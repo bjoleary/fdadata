@@ -70,7 +70,7 @@ etl_pmn <- function(refresh_data = FALSE,
         file = path_clean(filename_root, download_directory),
         delim = "|",
         col_types = col_types,
-        locale = readr::locale(encoding = "Latin1")
+        locale = readr::locale(encoding = "UTF-8")
       )
     }
   ) %>%
