@@ -5,7 +5,7 @@
 \alias{premarket}
 \title{Premarket}
 \format{
-A tibble with 234753 rows and 30 fields:
+A tibble with 234977 rows and 30 fields:
 
 \describe{
 \item{submission_number}{chr "N12159", "N61034", "N50100", "N50016", "…}
@@ -44,7 +44,7 @@ N…}
 \source{
 FDA's
 \href{https://www.fda.gov/medical-devices/device-approvals-denials-and-clearances/pma-approvals}{PMA database download file} and \href{https://www.fda.gov/medical-devices/510k-clearances/downloadable-510k-files}{510(k) database download files}
-accessed 2026-12-15.
+accessed 2026-12-22.
 }
 \usage{
 premarket
@@ -66,11 +66,11 @@ acquisitions. See \code{?fdadata::company_clean()}.
 
 Going from \code{sponsor} to \code{company_clean} reduces the number
 of unique company names from
-35180 to 32777, a reduction of 2403 or approximately 7\%.
+35208 to 32793, a reduction of 2415 or approximately 7\%.
 
 \code{company_group} has
-31719 unique company names -- 1058 less that \code{company_clean} (roughly a
-3\% reduction) and 3461 less than \code{sponsor} -- for a total reduction of
+31733 unique company names -- 1060 less that \code{company_clean} (roughly a
+3\% reduction) and 3475 less than \code{sponsor} -- for a total reduction of
 about 10\%.
 }
 \keyword{datasets}
