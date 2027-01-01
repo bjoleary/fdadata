@@ -8,6 +8,9 @@
 #' you would like the function to write-out the date when the files were
 #' downloaded.
 #' @param download_directory Defaults to \code{data/}.
+#' Set the environment variable `FDADATA_FETCH_COMMAND` to download with
+#' another command instead of curl. Its words are run directly as
+#' `<words> <url> --out <file>`.
 #' @return Boolean. TRUE if downloads are successful.
 #' @export
 download_generic <- function(filename_roots, filename_accessed_datetime,
@@ -40,10 +43,7 @@ download_generic <- function(filename_roots, filename_accessed_datetime,
     zipname <- paste(download_directory, roots, ".zip", sep = "")
     message(paste("Downloading ", roots, ".zip", "...", sep = ""))
     url_full <- paste(url_fda_data, roots, ".zip", sep = "")
-    curl::curl_download(url_full,
-      zipname,
-      quiet = FALSE
-    )
+    fetch_fda_file(url_full, zipname)
     message(paste("Unzipping ", zipname, "...", sep = ""))
     utils::unzip(zipname,
       overwrite = TRUE,
@@ -77,4 +77,34 @@ download_generic <- function(filename_roots, filename_accessed_datetime,
   # Declare success! -----------------------------------------------------------
   message("Download(s) successful!")
   TRUE
+}
+
+# curl, unless FDADATA_FETCH_COMMAND is set. Its words are run directly (no
+# shell) as `<words> <https url> --out <file>`, and there is no fallback.
+fetch_fda_file <- function(url, destfile) {
+  command <- strsplit(
+    trimws(Sys.getenv("FDADATA_FETCH_COMMAND")), "[[:space:]]+"
+  )[[1]]
+  if (length(command) == 0) {
+    curl::curl_download(url, destfile, quiet = FALSE)
+    return(invisible(destfile))
+  }
+  if (!requireNamespace("processx", quietly = TRUE)) {
+    stop("FDADATA_FETCH_COMMAND needs the processx package.", call. = FALSE)
+  }
+  file_remove(destfile)
+  url <- sub("^http://", "https://", url)
+  status <- processx::run(
+    command[1], c(command[-1], url, "--out", destfile),
+    error_on_status = FALSE, echo = TRUE
+  )$status
+  if (status != 0 || !file.exists(destfile)) {
+    file_remove(destfile)
+    problem <- if (status != 0) paste("exited", status) else "wrote no file"
+    stop(
+      "FDA download failed: the fetch command ", problem, " for ", url,
+      call. = FALSE
+    )
+  }
+  invisible(destfile)
 }

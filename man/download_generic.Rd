@@ -20,7 +20,10 @@ c("pmn7680", "pmn8185", ' "pmn8690", "pmn9195", "pmn96cur").}
 you would like the function to write-out the date when the files were
 downloaded.}
 
-\item{download_directory}{Defaults to \code{data/}.}
+\item{download_directory}{Defaults to \code{data/}.
+Set the environment variable \code{FDADATA_FETCH_COMMAND} to download with
+another command instead of curl. Its words are run directly as
+\verb{<words> <url> --out <file>}.}
 }
 \value{
 Boolean. TRUE if downloads are successful.
