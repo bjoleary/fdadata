@@ -11,6 +11,7 @@ Description: Allows the user to access and explore US FDA data on medical
     devices. 
 License: MIT + file LICENSE
 Suggests: 
+    processx,
     testthat
 Encoding: UTF-8
 LazyData: true
